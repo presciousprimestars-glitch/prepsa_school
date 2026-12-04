@@ -13,6 +13,14 @@
   <meta property="og:title" content="PREPSA | Prescious Prime Stars Academy">
   <meta property="og:description" content="Raising Stars, Shaping Global Leaders. Quality education from Creche to Junior Secondary in Apete, Abeokuta, Ogun State.">
   <meta property="og:locale" content="en_NG">
+  <meta property="og:url" content="https://prepsa.example.com/">
+  <meta property="og:image" content="https://prepsa.example.com/assets/og-image.jpg">
+
+  <!-- Favicon (modern 5-file set) -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <title>PREPSA | Prescious Prime Stars Academy</title>
 
@@ -20,18 +28,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
   <!-- Typography -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- AOS (Animate On Scroll) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!--
+    Tailwind CSS — PRODUCTION BUILD
+    The Play CDN has been replaced by a compiled stylesheet.
 
-  <!-- Tailwind CSS: suitable for initial development -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    Build it once with the standalone CLI:
+      curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64
+      chmod +x tailwindcss-linux-x64
+      ./tailwindcss-linux-x64 -i ./src/tailwind.css -o ./css/tailwind.css --minify
 
+    Then point the <link> below at the generated file.
+  -->
+  <link rel="stylesheet" href="/css/tailwind.css">
+
+  <!-- AOS (self-hosted) -->
+  <link rel="stylesheet" href="/css/aos.css">
+  <script defer src="/js/aos.js"></script>
+
+  <!--
+    Tailwind design tokens.
+    In the production build, move this into tailwind.config.js so the
+    compiler can generate only the classes you actually use.
+  -->
   <script>
     tailwind.config = {
       theme: {
@@ -70,12 +92,6 @@
       scroll-padding-top: 90px;
     }
 
-    /*
-      FIX: `overflow-x: hidden` on <body> turns the body into a scroll
-      container (overflow-y computes to `auto`), which can break the
-      sticky header. `clip` contains overflow WITHOUT creating a scroll
-      container. `hidden` is kept first as a legacy fallback.
-    */
     body {
       overflow-x: hidden;
       overflow-x: clip;
@@ -86,18 +102,19 @@
       color: var(--navy);
     }
 
-    /* Accessibility */
     a, button {
       -webkit-tap-highlight-color: transparent;
     }
 
     a:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 4px;
     }
 
-    /* Futuristic background effects */
     .hero-background {
       background:
         radial-gradient(circle at 80% 25%, rgba(0,180,216,.18), transparent 30%),
@@ -154,7 +171,6 @@
       color: transparent;
     }
 
-    /* Header */
     .site-header {
       background: rgba(10,31,68,.96);
       backdrop-filter: blur(16px);
@@ -162,7 +178,6 @@
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    /* ---------------- Modern image loading ---------------- */
     .image-frame {
       position: relative;
       overflow: hidden;
@@ -190,10 +205,7 @@
       opacity: 0;
       filter: blur(12px);
       transform: scale(1.04);
-      transition:
-        opacity .7s ease,
-        filter .8s ease,
-        transform .8s ease;
+      transition: opacity .7s ease, filter .8s ease, transform .8s ease;
     }
 
     .image-frame img.is-loaded {
@@ -211,7 +223,6 @@
       background: linear-gradient(135deg, #e8edf4, #d5dfec);
     }
 
-    /* FIX: a broken image must stay visible so its alt text is readable */
     .image-frame img.is-error {
       opacity: 1;
       filter: none;
@@ -219,12 +230,9 @@
     }
 
     @keyframes shimmer {
-      100% {
-        transform: translateX(100%);
-      }
+      100% { transform: translateX(100%); }
     }
 
-    /* ---------------- Programme cards ---------------- */
     .programme-card {
       position: relative;
       overflow: hidden;
@@ -253,18 +261,11 @@
       width: 100%;
     }
 
-    /* ---------------- AOS safety net ---------------- */
-    /*
-      If AOS fails to load (blocked CDN, JS error), the [data-aos]
-      elements would stay at opacity:0 forever. This class is added by
-      the script and forces everything visible.
-    */
     .no-aos [data-aos] {
       opacity: 1 !important;
       transform: none !important;
     }
 
-    /* Map placeholder */
     .map-placeholder {
       background: linear-gradient(135deg, #142d50, #07152f);
     }
@@ -277,7 +278,6 @@
       backdrop-filter: blur(2px);
     }
 
-    /* Back to top */
     #back-to-top {
       opacity: 0;
       visibility: hidden;
@@ -291,11 +291,8 @@
       transform: translateY(0);
     }
 
-    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
 
       *,
       *::before,
@@ -313,7 +310,6 @@
     }
   </style>
 
-  <!-- No-JS fallback: nothing may stay hidden if scripts never run -->
   <noscript>
     <style>
       [data-aos] {
@@ -336,24 +332,17 @@
 
 <body class="bg-white font-sans text-slate-800 antialiased">
 
-  <!-- Skip navigation -->
   <a href="#main-content"
      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-gold focus:px-5 focus:py-3 focus:font-bold focus:text-brand-blue">
     Skip to main content
   </a>
 
-  <!-- ================= HEADER ================= -->
   <header class="site-header sticky top-0 z-50 text-white">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-
-      <!-- Logo -->
-      <a href="#home"
-         class="text-2xl font-extrabold tracking-wide"
-         aria-label="PREPSA home">
+      <a href="#home" class="text-2xl font-extrabold tracking-wide" aria-label="PREPSA home">
         PREPSA<span class="text-brand-gold">.</span>
       </a>
 
-      <!-- Desktop navigation -->
       <nav aria-label="Main navigation" class="hidden md:block">
         <ul class="flex items-center gap-7 text-sm font-medium">
           <li><a href="#home" class="transition hover:text-brand-gold">Home</a></li>
@@ -364,42 +353,29 @@
         </ul>
       </nav>
 
-      <!-- Header actions -->
       <div class="flex items-center gap-3">
-
         <a href="#admissions"
            class="rounded-lg bg-brand-gold px-4 py-2.5 text-sm font-bold text-brand-blue transition hover:bg-yellow-300">
           Apply Now
         </a>
 
-        <!-- Mobile menu button -->
         <button id="menu-btn"
                 type="button"
                 class="inline-flex items-center justify-center rounded-lg p-2 transition hover:bg-white/10 md:hidden"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
                 aria-label="Open navigation menu">
-
-          <svg id="menu-icon"
-               class="h-6 w-6"
-               fill="none"
-               viewBox="0 0 24 24"
-               stroke="currentColor"
-               stroke-width="2"
-               aria-hidden="true">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"/>
+          <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile navigation -->
     <nav id="mobile-menu"
          class="hidden border-t border-white/10 bg-brand-blue md:hidden"
          aria-label="Mobile navigation">
-
       <ul class="space-y-1 px-5 py-4 text-sm font-medium">
         <li><a href="#home" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">Home</a></li>
         <li><a href="#about" class="mobile-link block rounded-lg px-3 py-3 transition hover:bg-white/10 hover:text-brand-gold">About</a></li>
@@ -414,14 +390,11 @@
 
     <!-- ================= HERO ================= -->
     <section id="home" class="hero-background relative overflow-hidden text-white">
-
       <div class="hero-glow right-0 top-10"></div>
       <div class="hero-glow bottom-0 left-0"></div>
 
       <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
-
         <div class="relative z-10">
-
           <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-brand-gold"
                data-aos="fade-up">
             <span class="h-2 w-2 rounded-full bg-brand-gold shadow-[0_0_12px_#D4AF37]"></span>
@@ -429,8 +402,7 @@
           </div>
 
           <h1 class="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl"
-              data-aos="fade-up"
-              data-aos-delay="80">
+              data-aos="fade-up" data-aos-delay="80">
             Raising Stars,
             <span class="gradient-text">Shaping Global Leaders.</span>
           </h1>
@@ -438,17 +410,13 @@
           <div class="gold-line mt-7" data-aos="fade-up" data-aos-delay="160"></div>
 
           <p class="mt-7 max-w-xl text-base leading-8 text-slate-200 md:text-lg"
-             data-aos="fade-up"
-             data-aos-delay="200">
+             data-aos="fade-up" data-aos-delay="200">
             We nurture and develop children academically, morally, spiritually,
             socially, emotionally and technologically to become confident,
             responsible and globally competitive leaders.
           </p>
 
-          <div class="mt-9 flex flex-wrap gap-4"
-               data-aos="fade-up"
-               data-aos-delay="280">
-
+          <div class="mt-9 flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="280">
             <a href="#admissions"
                class="rounded-lg bg-brand-gold px-7 py-3.5 font-bold text-brand-blue shadow-lg shadow-yellow-500/10 transition hover:-translate-y-1 hover:bg-yellow-300">
               Explore Admissions
@@ -461,18 +429,13 @@
           </div>
 
           <p class="mt-12 max-w-xl text-xs leading-7 text-slate-300 md:text-sm"
-             data-aos="fade-up"
-             data-aos-delay="340">
+             data-aos="fade-up" data-aos-delay="340">
             Excellence · Leadership · Innovation · Discipline · Character · Confidence
           </p>
         </div>
 
-        <!-- Hero information card -->
-        <div class="relative z-10 hidden md:block"
-             data-aos="fade-left"
-             data-aos-delay="220">
+        <div class="relative z-10 hidden md:block" data-aos="fade-left" data-aos-delay="220">
           <div class="glass-card rounded-3xl p-8 shadow-2xl">
-
             <div class="mb-8 flex items-center justify-between">
               <span class="text-sm font-semibold uppercase tracking-widest text-brand-gold">
                 The PREPSA Experience
@@ -509,53 +472,35 @@
             </div>
 
             <div class="mt-9 border-t border-white/10 pt-6">
-              <p class="text-sm italic text-slate-300">
-                "Arise and Shine!"
-              </p>
+              <p class="text-sm italic text-slate-300">"Arise and Shine!"</p>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- ================= ABOUT ================= -->
     <section id="about" class="scroll-mt-24 px-6 py-20 md:py-28">
-
       <div class="mx-auto max-w-6xl">
-
         <div class="grid items-center gap-12 md:grid-cols-2">
-
           <div data-aos="fade-right">
-
-            <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
-              About Our School
-            </p>
-
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">About Our School</p>
             <div class="gold-line mt-4"></div>
-
             <h2 class="mt-5 text-3xl font-bold leading-tight text-brand-blue md:text-4xl">
               Building a Foundation for Lifelong Excellence
             </h2>
-
             <p class="mt-6 leading-8 text-slate-600">
               Prescious Prime Stars Academy is committed to providing quality
               education and developing the full potential of every child in a
               supportive learning environment.
             </p>
-
             <p class="mt-5 font-semibold text-brand-blue">
               Our Motto: <span class="text-brand-gold">Arise and Shine!</span>
             </p>
-
           </div>
 
-          <!-- Modern lazy-loaded image -->
           <figure class="image-frame aspect-[4/3] rounded-2xl shadow-xl"
-                  data-aos="fade-left"
-                  data-aos-delay="100">
-
+                  data-aos="fade-left" data-aos-delay="100">
             <img
               src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80&fm=webp"
               srcset="
@@ -565,25 +510,16 @@
               "
               sizes="(min-width: 768px) 50vw, 100vw"
               alt="Children participating in a classroom learning activity"
-              width="900"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              fetchpriority="low"
+              width="900" height="675"
+              loading="lazy" decoding="async" fetchpriority="low"
               class="h-full w-full object-cover"
             >
-
           </figure>
         </div>
 
-        <!-- Vision and mission -->
         <div class="mt-16 grid gap-6 md:grid-cols-2">
-
-          <article class="rounded-2xl border border-slate-100 bg-slate-50 p-8"
-                   data-aos="fade-up">
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gold/15 text-2xl text-brand-gold">
-              ✦
-            </div>
+          <article class="rounded-2xl border border-slate-100 bg-slate-50 p-8" data-aos="fade-up">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gold/15 text-2xl text-brand-gold">✦</div>
             <h3 class="text-xl font-bold text-brand-blue">Our Vision</h3>
             <p class="mt-3 leading-7 text-slate-600">
               To raise globally competitive leaders through quality education,
@@ -592,53 +528,32 @@
           </article>
 
           <article class="rounded-2xl border border-slate-100 bg-slate-50 p-8"
-                   data-aos="fade-up"
-                   data-aos-delay="100">
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-cyan/10 text-2xl text-brand-cyan">
-              ✧
-            </div>
+                   data-aos="fade-up" data-aos-delay="100">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-cyan/10 text-2xl text-brand-cyan">✧</div>
             <h3 class="text-xl font-bold text-brand-blue">Our Mission</h3>
             <p class="mt-3 leading-7 text-slate-600">
               To nurture and develop children academically, morally, spiritually,
               socially, emotionally and technologically.
             </p>
           </article>
-
         </div>
       </div>
     </section>
 
     <!-- ================= ACADEMICS ================= -->
     <section id="academics" class="scroll-mt-24 bg-slate-50 px-6 py-20 md:py-28">
-
       <div class="mx-auto max-w-6xl">
-
         <div class="text-center" data-aos="fade-up">
-          <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
-            Learning at PREPSA
-          </p>
-
+          <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">Learning at PREPSA</p>
           <div class="gold-line mx-auto mt-4"></div>
-
-          <h2 class="mt-5 text-3xl font-bold text-brand-blue md:text-4xl">
-            Our Academic Programmes
-          </h2>
-
+          <h2 class="mt-5 text-3xl font-bold text-brand-blue md:text-4xl">Our Academic Programmes</h2>
           <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
             Learning opportunities designed to support every stage of development,
             from early childhood to junior secondary education.
           </p>
         </div>
 
-        <!--
-          FIX: AOS previously lived on the same element as the hover
-          transform. AOS leaves `transform: translateZ(0)` on `.aos-animate`
-          (higher specificity than `.programme-card:hover`), which killed the
-          hover lift. AOS now sits on the <li>, the hover styles stay on the
-          inner card.
-        -->
         <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
           <li data-aos="fade-up" data-aos-delay="0">
             <article class="programme-card h-full rounded-2xl bg-white p-7 shadow-sm">
               <span class="text-3xl text-brand-gold">01</span>
@@ -689,38 +604,130 @@
               </p>
             </article>
           </li>
-
         </ul>
       </div>
     </section>
 
-    <!-- ================= ADMISSIONS ================= -->
+    <!-- ================= ADMISSIONS (real form) ================= -->
     <section id="admissions" class="hero-background scroll-mt-24 overflow-hidden px-6 py-20 text-white md:py-28">
+      <div class="mx-auto max-w-2xl" data-aos="zoom-in">
+        <div class="text-center">
+          <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">Join the PREPSA Family</p>
+          <div class="gold-line mx-auto mt-4"></div>
+          <h2 class="mt-6 text-3xl font-bold md:text-5xl">Give Your Child a Bright Start</h2>
+          <p class="mx-auto mt-6 max-w-2xl leading-8 text-slate-200">
+            Admissions are open for the 2026/2027 academic session.
+            Send us an enquiry and we’ll get back to you.
+          </p>
+        </div>
 
-      <div class="mx-auto max-w-5xl text-center" data-aos="zoom-in">
+        <!--
+          Web3Forms — no backend required.
+          1. Create an access key at https://web3forms.com
+          2. Replace YOUR_ACCESS_KEY_HERE below.
+        -->
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="mt-10 space-y-5 rounded-2xl bg-white/10 p-6 backdrop-blur-sm sm:p-8"
+        >
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New admission enquiry from PREPSA website">
+          <input type="hidden" name="from_name" value="PREPSA Admissions">
 
-        <p class="text-sm font-bold uppercase tracking-widest text-brand-gold">
-          Join the PREPSA Family
-        </p>
+          <!-- Honeypot: hidden from humans, bots fill it -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
 
-        <div class="gold-line mx-auto mt-4"></div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="parent-name" class="mb-2 block text-sm font-semibold text-white">
+                Parent / Guardian name
+              </label>
+              <input
+                id="parent-name"
+                name="parent_name"
+                type="text"
+                autocomplete="name"
+                required
+                class="w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/50"
+                placeholder="e.g. Ada Okafor"
+              >
+            </div>
 
-        <h2 class="mt-6 text-3xl font-bold md:text-5xl">
-          Give Your Child a Bright Start
-        </h2>
+            <div>
+              <label for="phone" class="mb-2 block text-sm font-semibold text-white">
+                Phone number
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                required
+                class="w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/50"
+                placeholder="+234 800 000 0000"
+              >
+            </div>
+          </div>
 
-        <p class="mx-auto mt-6 max-w-2xl leading-8 text-slate-200">
-          Admissions are open for the 2026/2027 academic session.
-          Take the first step towards a rewarding educational journey
-          with Prescious Prime Stars Academy.
-        </p>
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold text-white">
+              Email address
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              class="w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/50"
+              placeholder="you@example.com"
+            >
+          </div>
 
-        <a href="mailto:presciousprimestars@gmail.com?subject=PREPSA%20Admission%20Enquiry"
-           class="mt-9 inline-flex items-center gap-3 rounded-lg bg-brand-gold px-8 py-4 font-bold text-brand-blue shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300">
-          Enquire About Admission
-          <span aria-hidden="true">→</span>
-        </a>
+          <div>
+            <label for="class-interest" class="mb-2 block text-sm font-semibold text-white">
+              Class of interest
+            </label>
+            <select
+              id="class-interest"
+              name="class_interest"
+              required
+              class="w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-slate-900 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/50"
+            >
+              <option value="">Select a class</option>
+              <option>Creche</option>
+              <option>Pre-Nursery</option>
+              <option>Nursery</option>
+              <option>Basic Classes</option>
+              <option>Junior Secondary</option>
+            </select>
+          </div>
 
+          <div>
+            <label for="message" class="mb-2 block text-sm font-semibold text-white">
+              Your message <span class="font-normal text-slate-300">(optional)</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              class="w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/50"
+              placeholder="Tell us about your child or ask a question…"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-brand-gold px-8 py-4 font-bold text-brand-blue shadow-lg transition hover:-translate-y-0.5 hover:bg-yellow-300 focus:outline-none focus:ring-4 focus:ring-brand-gold/30 sm:w-auto"
+          >
+            Send Admission Enquiry →
+          </button>
+
+          <p class="text-xs leading-6 text-slate-300">
+            We’ll only use these details to respond to your enquiry.
+          </p>
+        </form>
       </div>
     </section>
 
@@ -728,38 +735,23 @@
 
   <!-- ================= FOOTER ================= -->
   <footer id="contact" class="scroll-mt-24 bg-slate-950 px-6 py-14 text-slate-300">
-
     <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
-
-      <!-- School identity -->
       <div data-aos="fade-up">
         <h2 class="text-2xl font-extrabold text-white">
           PREPSA<span class="text-brand-gold">.</span>
         </h2>
-
-        <p class="mt-4 font-medium text-white">
-          Prescious Prime Stars Academy
-        </p>
-
-        <p class="mt-2 text-sm leading-7">
-          Raising Stars, Shaping Global Leaders.
-        </p>
-
-        <p class="mt-4 text-sm font-semibold text-brand-gold">
-          Arise and Shine!
-        </p>
+        <p class="mt-4 font-medium text-white">Prescious Prime Stars Academy</p>
+        <p class="mt-2 text-sm leading-7">Raising Stars, Shaping Global Leaders.</p>
+        <p class="mt-4 text-sm font-semibold text-brand-gold">Arise and Shine!</p>
       </div>
 
-      <!-- Contact information -->
       <div data-aos="fade-up" data-aos-delay="80">
         <h3 class="mb-4 font-bold text-white">Contact Information</h3>
-
         <address class="text-sm not-italic leading-7">
           38 Road J, Asalu-Avenue, Apete,<br>
           Obantoko, Abeokuta,<br>
           Ogun State, Nigeria.
         </address>
-
         <p class="mt-4 text-sm">
           Email:
           <a href="mailto:presciousprimestars@gmail.com"
@@ -769,127 +761,105 @@
         </p>
       </div>
 
-      <!-- Lazy-loaded map -->
       <div data-aos="fade-up" data-aos-delay="160">
         <h3 class="mb-4 font-bold text-white">Find Us</h3>
-
-        <div id="map-container"
-             class="map-placeholder relative min-h-56 overflow-hidden rounded-xl">
-
-          <div id="map-placeholder-content"
-               class="flex min-h-56 flex-col items-center justify-center p-6 text-center">
-
+        <div id="map-container" class="map-placeholder relative min-h-56 overflow-hidden rounded-xl">
+          <div id="map-placeholder-content" class="flex min-h-56 flex-col items-center justify-center p-6 text-center">
             <span class="mb-3 text-3xl text-brand-gold" aria-hidden="true">⌖</span>
-
-            <p class="text-sm font-semibold text-white">
-              Visit PREPSA
-            </p>
-
+            <p class="text-sm font-semibold text-white">Visit PREPSA</p>
             <p class="mt-2 text-xs leading-6 text-slate-300">
-              Apete, Obantoko, Abeokuta,<br>
-              Ogun State, Nigeria.
+              Apete, Obantoko, Abeokuta,<br>Ogun State, Nigeria.
             </p>
-
-            <button id="load-map-btn"
-                    type="button"
+            <button id="load-map-btn" type="button"
                     class="mt-4 rounded-lg bg-brand-gold px-5 py-2 text-xs font-bold text-brand-blue transition hover:bg-yellow-300">
               Load Map
             </button>
           </div>
-
         </div>
       </div>
-
     </div>
 
-    <!-- Copyright -->
     <div class="mx-auto mt-12 max-w-6xl border-t border-slate-800 pt-7 text-center text-xs text-slate-400">
       © <span id="year"></span> Prescious Prime Stars Academy. All rights reserved.
     </div>
-
   </footer>
 
-  <!-- Back to top -->
-  <button id="back-to-top"
-          type="button"
-          aria-label="Back to top"
+  <button id="back-to-top" type="button" aria-label="Back to top"
           class="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold text-xl font-bold text-brand-blue shadow-xl hover:bg-yellow-300">
     ↑
   </button>
+
+  <!-- ================= STRUCTURED DATA (School) ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "Prescious Prime Stars Academy",
+    "alternateName": "PREPSA",
+    "url": "https://prepsa.example.com/",
+    "logo": "https://prepsa.example.com/assets/logo.png",
+    "image": "https://prepsa.example.com/assets/og-image.jpg",
+    "description": "Prescious Prime Stars Academy (PREPSA) provides quality education from Creche to Junior Secondary in Apete, Abeokuta, Ogun State, Nigeria.",
+    "slogan": "Arise and Shine!",
+    "email": "presciousprimestars@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "38 Road J, Asalu-Avenue, Apete, Obantoko",
+      "addressLocality": "Abeokuta",
+      "addressRegion": "Ogun State",
+      "addressCountry": "NG"
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Abeokuta, Ogun State, Nigeria"
+    },
+    "openingHours": "Mo-Fr 08:00-15:00",
+    "@id": "https://prepsa.example.com/#school"
+  }
+  </script>
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
     (() => {
       'use strict';
 
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      );
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      /* --------------------------------
-         1. DYNAMIC COPYRIGHT YEAR
-      -------------------------------- */
-
+      /* 1. Copyright year */
       const yearEl = document.getElementById('year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      /* --------------------------------
-         2. MOBILE NAVIGATION
-      -------------------------------- */
-
+      /* 2. Mobile navigation */
       const menuBtn = document.getElementById('menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const menuIcon = document.getElementById('menu-icon');
 
-      const ICON_OPEN =
-        '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>';
-      const ICON_CLOSE =
-        '<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>';
+      const ICON_OPEN  = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>';
+      const ICON_CLOSE = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>';
 
       function setMenu(open) {
         if (!menuBtn || !mobileMenu) return;
-
         menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.setAttribute(
-          'aria-label',
-          open ? 'Close navigation menu' : 'Open navigation menu'
-        );
-
+        menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         mobileMenu.classList.toggle('hidden', !open);
-
-        if (menuIcon) {
-          menuIcon.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
-        }
+        if (menuIcon) menuIcon.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
       }
 
-      const isMenuOpen = () =>
-        !!menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
+      const isMenuOpen = () => !!menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
 
       if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => setMenu(!isMenuOpen()));
 
-        menuBtn.addEventListener('click', () => {
-          setMenu(!isMenuOpen());
-        });
+        mobileMenu.querySelectorAll('a').forEach(link =>
+          link.addEventListener('click', () => setMenu(false))
+        );
 
-        // Close after clicking a navigation link
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => setMenu(false));
-        });
-
-        // Close when clicking outside the menu
         document.addEventListener('click', event => {
-          if (
-            isMenuOpen() &&
-            !mobileMenu.contains(event.target) &&
-            !menuBtn.contains(event.target)
-          ) {
+          if (isMenuOpen() && !mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
             setMenu(false);
           }
         });
 
-        // FIX: only react to Escape (and steal focus) when the menu is open
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && isMenuOpen()) {
             setMenu(false);
@@ -897,24 +867,12 @@
           }
         });
 
-        // Close when switching to desktop layout
         window.addEventListener('resize', () => {
-          if (window.innerWidth >= 768 && isMenuOpen()) {
-            setMenu(false);
-          }
+          if (window.innerWidth >= 768 && isMenuOpen()) setMenu(false);
         }, { passive: true });
       }
 
-      /* --------------------------------
-         3. IMAGE LOADING REVEAL
-      -------------------------------- */
-
-      /*
-        The actual download is handled by native `loading="lazy"` +
-        `srcset`/`sizes`. This only controls the blur-up reveal, so no
-        image is ever fetched earlier than the browser intended.
-      */
-
+      /* 3. Image reveal (native lazy loading does the download) */
       document.querySelectorAll('.image-frame').forEach(frame => {
         const img = frame.querySelector('img');
         if (!img) return;
@@ -925,7 +883,6 @@
         };
 
         const fail = () => {
-          // FIX: keep the <img> visible so its alt text is still readable
           img.classList.add('is-error');
           frame.classList.add('image-error');
           frame.classList.add('is-loaded');
@@ -947,10 +904,7 @@
         img.addEventListener('error', fail, { once: true });
       });
 
-      /* --------------------------------
-         4. LAZY GOOGLE MAP (click to load)
-      -------------------------------- */
-
+      /* 4. Click-to-load Google Map */
       const mapContainer = document.getElementById('map-container');
       const loadMapBtn = document.getElementById('load-map-btn');
 
@@ -961,37 +915,21 @@
         mapContainer.setAttribute('aria-busy', 'true');
 
         const iframe = document.createElement('iframe');
-
-        iframe.title =
-          'Map showing Prescious Prime Stars Academy in Apete, Abeokuta, Ogun State, Nigeria';
-        iframe.src =
-          'https://www.google.com/maps?q=38%20Road%20J%2C%20Asalu-Avenue%2C%20Apete%2C%20Obantoko%2C%20Abeokuta%2C%20Ogun%20State%2C%20Nigeria&output=embed';
+        iframe.title = 'Map showing Prescious Prime Stars Academy in Apete, Abeokuta, Ogun State, Nigeria';
+        iframe.src = 'https://www.google.com/maps?q=38%20Road%20J%2C%20Asalu-Avenue%2C%20Apete%2C%20Obantoko%2C%20Abeokuta%2C%20Ogun%20State%2C%20Nigeria&output=embed';
         iframe.loading = 'lazy';
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.allowFullscreen = true;
         iframe.className = 'absolute inset-0 h-full w-full border-0';
 
-        iframe.addEventListener('load', () => {
-          mapContainer.removeAttribute('aria-busy');
-        }, { once: true });
+        iframe.addEventListener('load', () => mapContainer.removeAttribute('aria-busy'), { once: true });
 
         mapContainer.replaceChildren(iframe);
       }
 
-      if (loadMapBtn) {
-        loadMapBtn.addEventListener('click', loadMap);
-      }
+      if (loadMapBtn) loadMapBtn.addEventListener('click', loadMap);
 
-      /*
-        Deliberately NOT auto-loading the map: a Google Maps iframe is a
-        third-party embed (~1 MB + cookies). Loading it only on an explicit
-        user action is the fastest and most privacy-friendly behaviour.
-      */
-
-      /* --------------------------------
-         5. BACK TO TOP BUTTON
-      -------------------------------- */
-
+      /* 5. Back to top */
       const backToTop = document.getElementById('back-to-top');
 
       function handleScroll() {
@@ -1004,23 +942,11 @@
 
       if (backToTop) {
         backToTop.addEventListener('click', () => {
-          window.scrollTo({
-            top: 0,
-            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
-          });
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
         });
       }
 
-      /* --------------------------------
-         6. AOS INITIALISATION
-      -------------------------------- */
-
-      /*
-        AOS is loaded with `defer`, so it is guaranteed to be defined when
-        DOMContentLoaded fires. If the CDN is blocked we force everything
-        visible instead of leaving the page blank.
-      */
-
+      /* 6. AOS init */
       document.addEventListener('DOMContentLoaded', () => {
         if (typeof window.AOS === 'undefined') {
           document.documentElement.classList.add('no-aos');
@@ -1031,17 +957,15 @@
           duration: 700,
           easing: 'ease-out-cubic',
           delay: 0,
-          offset: 80,          // trigger a little before the element hits the edge
-          once: true,          // animate once — no re-hiding on scroll up
+          offset: 80,
+          once: true,
           mirror: false,
           anchorPlacement: 'top-bottom',
           disable: () => prefersReducedMotion.matches
         });
 
-        // Recalculate positions once fonts/images have settled
         window.addEventListener('load', () => window.AOS.refresh());
       });
-
     })();
   </script>
 
